@@ -1,0 +1,169 @@
+const projects = [
+  {
+    title: 'Timetable Generator',
+    desc: 'A timetable generator for schools and colleges using the MERN stack, with Python optimization algorithms for efficient scheduling.',
+    img: '/projects/timetable.png',
+    tags: ['React.js', 'MongoDB', 'Node.js', 'Express', 'Python'],
+    features: [
+      'Automated timetable generation using optimization algorithms',
+      'User-friendly admin panel to manage classes, teachers, and rooms',
+      // 'Dynamic timetable updates and conflict resolution',
+      // 'Responsive interface for both students and faculty',
+    ],
+    liveUrl: '#',
+    githubUrl: 'https://github.com/Sarguru25/timetable',
+  },
+  {
+    title: 'Portfolio Website',
+    desc: 'A modern and responsive personal portfolio website developed using Next.js to showcase skills, projects, and contact information.',
+    img: '/projects/portfolio.png',
+    tags: ['Next.js', 'Particles.js', 'Tailwind CSS', 'Particles.js'],
+    features: [
+      'Responsive and mobile-first design',
+      'Showcases personal projects and skills',
+      'Contact form with email integration',
+      'Fast loading and SEO optimized',
+    ],
+    liveUrl: '#',
+    githubUrl: 'https://github.com/Sarguru25/portfolio',
+  },
+  {
+    title: 'Food Ordering App',
+    desc: 'A full-stack food ordering application built with the MERN stack, featuring user authentication and cart functionality.',
+    img: '/projects/food.png',
+    tags: ['React.js', 'MongoDB', 'Express', 'Node.js'],
+    features: [
+      'User authentication and profile management',
+      'Add, remove, and manage items in cart',
+      'Order history and tracking',
+      'Responsive UI for desktop and mobile',
+    ],
+    liveUrl: '#',
+    githubUrl: 'https://github.com/Sarguru25/food-order-app',
+  },
+  {
+    title: 'Photographer Portfolio Website',
+    desc: 'A responsive portfolio website designed for photographers, built using React.js to showcase photography work beautifully.',
+    img: '/projects/photographer.png',
+    tags: ['React.js', 'CSS',],
+    features: [
+      'Responsive gallery layout for showcasing photos',
+      'Lightbox view for images',
+      'Contact form for inquiries',
+      'Smooth animations and transitions',
+    ],
+    liveUrl: '#',
+    githubUrl: 'https://github.com/Sarguru25/photographer-portfolio',
+  },
+  {
+    title: 'Resume Builder',
+    desc: 'A resume builder application built with the MERN stack and AI integration to generate professional resumes.',
+    img: '/projects/resume.png',
+    tags: ['React.js', 'Node.js', 'MongoDB', 'Express', 'Gemini API'],
+    features: [
+      'AI-powered resume content suggestions',
+      'Multiple templates for resumes',
+      'Save and download resumes as PDF',
+      'User authentication and profile management',
+    ],
+    liveUrl: '#',
+    githubUrl: 'https://github.com/Sarguru25/resume',
+  },
+  {
+    title: 'Access Control & Cost Optimization for Zoho Books',
+    desc: 'A custom internal finance access platform integrated with Zoho Books APIs to reduce licensing costs and provide controlled financial visibility across teams.',
+
+    img: '/case/case-1.png',
+
+    tags: [
+      'Next.js',
+      'Zoho Books API',
+      'RBAC',
+      'Dashboard'
+    ],
+
+    features: [
+      'Secure integration with Zoho Books APIs',
+      'Role-based access control for employees',
+      'Centralized finance dashboard',
+      'Controlled financial data exposure',
+      'Reduced dependency on additional Zoho Books licenses'
+    ],
+
+    liveUrl: '#',
+    githubUrl: 'https://github.com/Sarguru25/Quotation',
+
+  },
+
+  {
+    title: 'HRMS Platform',
+    desc: 'A complete employee management and HRMS solution built to automate attendance, payroll, leave tracking, and internal employee workflows.',
+
+    img: '/case/case-2.png',
+
+    tags: [
+      'Next.js',
+      'MongoDB',
+      'Node.js',
+      'Automation'
+    ],
+
+    features: [
+      'Employee check-in / check-out system',
+      'Attendance tracking',
+      'Payroll generation',
+      'Automated payslip generation and email delivery',
+      'Leave management workflow',
+      'Employee dashboard and HR admin panel'
+    ],
+
+    liveUrl: '#',
+    githubUrl: 'https://github.com/Sarguru25/Attendance',
+
+  },
+
+  {
+    title: 'Interactive 3D Product Visualization',
+    desc: 'An immersive 3D product visualization platform that allows customers to explore products interactively before making decisions.',
+
+    img: '/case/case-3.png',
+
+    tags: [
+      'Next.js',
+      'React Three Fiber',
+      'Three.js',
+      '3D Rendering'
+    ],
+
+    features: [
+      'Realistic 3D product rendering',
+      'Interactive rotate and zoom controls',
+      'Responsive experience across devices',
+      'Optimized asset loading',
+      'Improved customer self-service experience'
+    ],
+
+    liveUrl: '#',
+    githubUrl: 'https://github.com/Sarguru25/Acoustics-3D',
+
+ {
+   title: 'Automated Quotation Generation System',
+   desc: 'A business workflow platform that automates quotation generation and standardizes quotation creation across teams.',
+   img: '/case/case-4.png',
+   tags: [
+     'Next.js',
+     'PDF Generation',
+     'Workflow Automation',
+     'Dashboard'
+   ],
+   features: [
+     'Dynamic quotation generation',
+     'Customer and product management',
+     'Automated calculations',
+     'Export and sharing workflows',
+     'Admin management dashboard'
+   ],
+   liveUrl: '#',
+   githubUrl: '#',
+ },
+]
