@@ -35,20 +35,22 @@ const Process = () => {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 w-full">
+      <div className="flex flex-col md:flex-row justify-around items-center gap-8 w-full">
         {steps.map((step, idx) => (
           <div key={idx} className="flex flex-col items-start relative">
             {/* Connecting Line for LG screens */}
             {idx < steps.length - 1 && (
               <div className="hidden lg:block absolute top-6 left-12 right-0 h-px bg-white/10 -z-10"></div>
             )}
-            
-            <div className="bg-[#111111] border border-white/10 w-12 h-12 flex items-center justify-center rounded-sm mb-6 shadow-xl relative z-10">
-              <span className="text-[#d4ff3f] font-mono font-bold">{step.num}</span>
+            <div className="flex flex-row md:flex-col max-w-[350px] w-full gap-3">
+              <div className="bg-[#111111] border border-white/10 w-12 h-12 flex items-center justify-center rounded-sm mb-6 shadow-xl relative z-10">
+                <span className="text-[#d4ff3f] font-mono font-bold">{step.num}</span>
+              </div>
+              <div className='flex-1'>
+                <h3 className="text-white text-xl font-bold mb-3">{step.title}</h3>
+                <p className="text-[#808080] text-sm leading-relaxed">{step.desc}</p>
+              </div>  
             </div>
-            
-            <h3 className="text-white text-xl font-bold mb-3">{step.title}</h3>
-            <p className="text-[#808080] text-sm leading-relaxed">{step.desc}</p>
           </div>
         ))}
       </div>

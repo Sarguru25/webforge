@@ -104,7 +104,7 @@ const Projects = () => {
 
         <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-6 leading-[1.1]">
           Engineering <br />
-          <span className="text-[#d4ff3f]">Digital Precision.</span>
+          <span className="text-[#d4ff3f] italic font-serif">Digital Precision.</span>
         </h2>
 
         <p className="text-[#a0a0a0] max-w-2xl text-base leading-relaxed font-medium">
@@ -144,9 +144,9 @@ const Projects = () => {
       </div>
 
       {/* Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full mb-32">
+      <div className="flex overflow-x-auto snap-x snap-mandatory md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 w-full mb-32 pb-4 scrollbar-hide">
         {filteredProjects.map((project, idx) => (
-          <div key={idx} className="bg-[#080808] border border-white/5 flex flex-col group hover:border-white/20 transition-all duration-300 overflow-hidden rounded-sm hover:-translate-y-1 shadow-2xl shadow-black/50">
+          <div key={idx} className="min-w-[85vw] sm:min-w-[70vw] md:min-w-0 snap-center bg-[#080808] border border-white/5 flex flex-col group hover:border-white/20 transition-all duration-300 overflow-hidden rounded-sm hover:-translate-y-1 shadow-2xl shadow-black/50">
             
             {/* Project Image Placeholder / Graphic */}
             <div className="w-full aspect-[16/10] bg-[#111111] border-b border-white/5 relative overflow-hidden flex items-center justify-center">
@@ -194,7 +194,7 @@ const Projects = () => {
       </div>
 
       {/* Footer CTA Section */}
-      <div className="w-full flex flex-col items-center text-center pb-12 border-b border-white/5">
+      {/* <div className="w-full flex flex-col items-center text-center pb-12 border-b border-white/5">
          <p className="text-[#d4ff3f] text-[10px] font-bold tracking-[0.2em] uppercase mb-4">END OF STREAM</p>
          <h3 className="text-3xl md:text-4xl font-bold text-white tracking-tight mb-6">
             Ready to initiate a new build?
@@ -210,7 +210,7 @@ const Projects = () => {
                VIEW STACK DOCUMENTATION
             </button>
          </div>
-      </div>
+      </div> */}
 
     </section>
   );

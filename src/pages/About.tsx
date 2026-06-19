@@ -3,23 +3,26 @@ import Image from "next/image";
 const About = () => {
   return (
     <section className="flex flex-col items-center px-4 md:px-8 lg:px-16 w-full max-w-7xl mx-auto py-24 relative z-10">
-      
+
       {/* Top Section */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 w-full mb-32 items-center">
-        
+
         {/* Left Content */}
         <div className="flex flex-col items-start text-left">
           <div className="bg-[#11130a] border border-[#262c16] px-3 py-1 rounded-sm mb-8">
             <span className="text-[#d4ff3f] text-xs font-bold tracking-[0.15em] uppercase">INIT_BIO_V3.0</span>
           </div>
 
-          <h2 className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-8 leading-[1.1]">
-            We build <span className="text-[#d4ff3f]">high-octane</span> systems with precision.
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white tracking-tight mb-8 leading-[1.1]">
+            We build <span className="text-[#d4ff3f] italic font-serif">high-octane</span> systems with precision.
           </h2>
 
           <div className="text-[#a0a0a0] text-sm md:text-md ld:text-lg mb-12 leading-relaxed font-medium space-y-4">
             <p>Hi, I'm Sarguru.</p>
-            <p>I'm a MERN and Next.js developer with 2 years of experience building websites and software solutions. I enjoy solving complex backend challenges and creating systems that help businesses operate more efficiently.</p>
+            <p>I'm a MERN and Next.js developer with 2 years of experience building websites and software solutions. I enjoy solving complex backend challenges and creating systems that help businesses operate more efficiently. <br /><br />
+
+              Web Forge is ready to turn your ideas into powerful, scalable software solutions that drive business growth.
+            </p>
             <p className="text-white font-semibold">My focus is simple: Build products that create measurable value.</p>
           </div>
 
@@ -43,18 +46,18 @@ const About = () => {
         {/* Right Content - Image Placeholder */}
         {/* Added a subtle tilt effect to match the image */}
         <div className="relative w-full aspect-[4/5] md:aspect-square lg:aspect-[4/5] bg-[#0c0c0c] border border-white/5 overflow-hidden transform -rotate-2 hover:rotate-0 transition-transform duration-500 ease-out">
-          
+
           {/* Grayscale profile placeholder - replace src with actual image */}
           <div className="absolute inset-0 bg-zinc-900 bg-cover bg-center grayscale opacity-80 mix-blend-luminosity">
             {/* <div className="absolute inset-0 flex items-center justify-center text-[#222222]"> */}
-                <Image src="/profile3.jpg" alt="Profile" width={550} height={500}></Image>
+            <Image src="/profile3.jpg" alt="Profile" width={550} height={500}></Image>
             {/* </div> */}
           </div>
-          
+
           <div className="absolute bottom-6 left-6 flex items-center gap-2 z-10">
-             <span className="text-[#d4ff3f] text-sm font-bold tracking-widest uppercase bg-[#050505]/50 px-2 py-1 rounded backdrop-blur-sm">
-               SARGURU // WEB_FORGE
-             </span>
+            <span className="text-[#d4ff3f] text-sm font-bold tracking-widest uppercase bg-[#050505]/50 px-2 py-1 rounded backdrop-blur-sm">
+              SARGURU // WEB_FORGE
+            </span>
           </div>
         </div>
 
@@ -62,11 +65,11 @@ const About = () => {
 
       {/* Core Values / Why Work With Web Forge Section */}
       <div className="w-full flex flex-col items-start mt-10">
-        <h3 className="text-3xl font-bold text-white mb-2">Why Work With Web Forge</h3>
+        <h3 className="text-3xl font-bold text-white mb-2">Why Work With <span className="text-[#d4ff3f] italic font-serif">Web Forge ?</span> </h3>
         <p className="text-[#808080] text-[11px] tracking-[0.2em] uppercase font-bold mb-10">Principles of Execution</p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
-          
+
           {/* Card 1 */}
           <div className="bg-[#0c0c0c] border border-white/5 p-8 rounded-sm flex flex-col items-start group hover:border-white/10 transition-all hover:-translate-y-1">
             <div className="bg-[#11130a] p-3 rounded mb-6 group-hover:bg-[#1a1c12] transition-colors border border-transparent group-hover:border-[#262c16]">

@@ -62,7 +62,7 @@ const caseStudies = [
 const Case = () => {
   return (
     <section className="flex flex-col items-center px-4 md:px-8 lg:px-16 w-full max-w-7xl mx-auto py-24 relative z-10">
-      
+
       {/* Header Section */}
       <div className="w-full flex flex-col items-start text-left mb-16">
         <div className="bg-[#11130a] border border-[#262c16] px-3 py-1.5 rounded-sm mb-6 inline-block">
@@ -72,12 +72,12 @@ const Case = () => {
           </span>
         </div>
 
-        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-6 leading-[1.1]">
-          Real-World <span className="text-[#d4ff3f] italic font-serif pr-2">Solutions</span> &<br/>
+        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white tracking-tight mb-6 leading-[1.1]">
+          Real-World <span className="text-[#d4ff3f] italic font-serif">Solutions</span> &<br/>
           Technical Deployments
         </h2>
 
-        <p className="text-[#a0a0a0] max-w-2xl text-base leading-relaxed font-medium">
+        <p className="text-[#a0a0a0] text-sm md:text-md max-w-4xl leading-relaxed font-medium">
           A detailed breakdown of complex challenges solved through modern architecture. Leveraging low-latency systems, automation, and immersive rendering to build the next generation of web infrastructure.
         </p>
       </div>

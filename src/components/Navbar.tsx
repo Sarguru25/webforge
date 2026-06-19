@@ -5,36 +5,45 @@ const navLinks = [
   { name: 'Home', href: '#home' },
   { name: 'Services', href: '#services' },
   { name: 'About', href: '#about' },
-  { name: 'Process', href: '#process' },
   { name: 'Work', href: '#work' },
+  { name: 'Projects', href: '#projects' },
   { name: 'FAQ', href: '#faq' },
 ];
 
 const Navbar = () => {
   const [activeSection, setActiveSection] = useState('home');
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: '-20% 0px -70% 0px' } // Adjust to trigger when section is near top
-    );
+    // We use a small timeout to ensure the DOM is fully painted and all ids exist
+    const timeoutId = setTimeout(() => {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveSection(entry.target.id);
+            }
+          });
+        },
+        // A band in the middle of the screen
+        { rootMargin: '-40% 0px -40% 0px' } 
+      );
 
-    navLinks.forEach((link) => {
-      const el = document.querySelector(link.href);
-      if (el) observer.observe(el);
-    });
+      navLinks.forEach((link) => {
+        const el = document.querySelector(link.href);
+        if (el) observer.observe(el);
+      });
 
-    // Also observe contact for the button
-    const contactEl = document.querySelector('#contact');
-    if (contactEl) observer.observe(contactEl);
+      // Also observe contact for the button
+      const contactEl = document.querySelector('#contact');
+      if (contactEl) observer.observe(contactEl);
 
-    return () => observer.disconnect();
+      // Store the observer in a ref or a window object if we wanted, 
+      // but returning a cleanup function is enough.
+      return () => observer.disconnect();
+    }, 100);
+
+    return () => clearTimeout(timeoutId);
   }, []);
 
   const handleScroll = (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>, href: string) => {
@@ -42,13 +51,17 @@ const Navbar = () => {
     const target = document.querySelector(href);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth' });
+      if (href.startsWith('#')) {
+        setActiveSection(href.substring(1));
+      }
     }
+    setIsMobileMenuOpen(false);
   };
 
   return (
-    <nav className="w-full h-[60px] flex items-center justify-between px-8 md:px-16 border-b border-white/5 bg-[#001707]/80 backdrop-blur-md relative z-50 sticky top-0">
+    <nav className="w-full h-[60px] flex items-center justify-between px-6 md:px-16 border-b border-white/5 bg-[#001707]/80 backdrop-blur-md relative z-50 sticky top-0">
       <div
-        className="w-54 h-54 bg-[#caf03fd2] transition-colors duration-300 hover:bg-[#c8ff00]" 
+        className="-ml-8 md:ml-0 w-54 h-54 bg-[#c8ff00] transition-colors duration-300" 
         style={{
           WebkitMaskImage: 'url(/logo.png)',
           WebkitMaskSize: 'contain',
@@ -85,10 +98,53 @@ const Navbar = () => {
 
       <button
         onClick={(e) => handleScroll(e, '#contact')}
-        className="bg-[#d4ff3f] hover:bg-[#c2ef38] text-black font-semibold text-sm px-6 py-2 rounded transition-colors cursor-pointer"
+        className="hidden md:block bg-[#d4ff3f] hover:bg-[#c2ef38] text-black font-semibold text-sm px-6 py-2 rounded transition-colors cursor-pointer"
       >
         Start a Project
       </button>
+
+      {/* Mobile Menu Button */}
+      <button
+        className="md:hidden text-white focus:outline-none"
+        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+        aria-label="Toggle menu"
+      >
+        {isMobileMenuOpen ? (
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="#c2ef38">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        ) : (
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="#c2ef38">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        )}
+      </button>
+
+      {/* Mobile Menu Dropdown */}
+      <div
+        className={`absolute top-[60px] left-0 w-full bg-[#001707]/95 backdrop-blur-md border-b border-white/5 flex flex-col items-center py-6 gap-6 md:hidden transition-all duration-300 ease-in-out ${
+          isMobileMenuOpen ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible -translate-y-4'
+        }`}
+      >
+        {navLinks.map((link) => (
+          <a
+            key={link.name}
+            href={link.href}
+            onClick={(e) => handleScroll(e, link.href)}
+            className={`text-lg font-medium transition-colors duration-300 ${
+              activeSection === link.href.substring(1) ? "text-white" : "text-[#a0a0a0] hover:text-white"
+            }`}
+          >
+            {link.name}
+          </a>
+        ))}
+        <button
+          onClick={(e) => handleScroll(e, '#contact')}
+          className="bg-[#d4ff3f] hover:bg-[#c2ef38] text-black font-semibold text-sm px-8 py-3 rounded transition-colors cursor-pointer mt-4"
+        >
+          Start a Project
+        </button>
+      </div>
     </nav>
   );
 };

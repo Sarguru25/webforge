@@ -18,10 +18,8 @@ export default function Home() {
         <div id="services"><Services /></div>
         <div id="about"><About /></div>
         <div id="process"><Process /></div>
-        <div id="work">
-          <Case />
-          <Projects />
-        </div>
+        <div id="work"><Case /></div>
+        <div id="projects"><Projects /></div>
         <div id="faq"><Faq /></div>
         <div id="contact"><Contact /></div>
       </main>

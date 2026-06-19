@@ -1,6 +1,49 @@
-import React from 'react';
+"use client";
+import React, { useState } from 'react';
 
 const Contact = () => {
+    const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+    const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+    const [errorMessage, setErrorMessage] = useState('');
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        const { name, value } = e.target;
+        setFormData(prev => ({ ...prev, [name]: value }));
+    };
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setStatus('loading');
+        setErrorMessage('');
+
+        try {
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || 'Something went wrong');
+            }
+
+            setStatus('success');
+            setFormData({ name: '', email: '', message: '' });
+            
+            setTimeout(() => {
+                setStatus('idle');
+            }, 5000);
+            
+        } catch (error: any) {
+            setStatus('error');
+            setErrorMessage(error.message);
+        }
+    };
+
     return (
         <section className="flex flex-col items-center px-4 md:px-8 lg:px-16 w-full max-w-7xl mx-auto py-24 relative z-10">
             <div className="w-full flex flex-col items-start text-left mb-10 border-b border-white/5 ">
@@ -28,12 +71,16 @@ const Contact = () => {
 
                     {/* Form Container */}
                     <div className="bg-[#080808] border border-white/5 p-6 md:p-8 rounded-sm w-full">
-                        <form className="flex flex-col gap-6">
+                        <form onSubmit={handleSubmit} className="flex flex-col gap-6">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div className="flex flex-col gap-2">
                                     <label className="text-white text-[10px] font-bold tracking-[0.1em] uppercase">NAME.EXE</label>
                                     <input
                                         type="text"
+                                        name="name"
+                                        value={formData.name}
+                                        onChange={handleChange}
+                                        required
                                         placeholder="John Doe"
                                         className="bg-[#111111] border border-white/10 text-white text-sm px-4 py-3.5 rounded-sm focus:outline-none focus:border-[#d4ff3f] transition-colors placeholder:text-[#444]"
                                     />
@@ -42,6 +89,10 @@ const Contact = () => {
                                     <label className="text-white text-[10px] font-bold tracking-[0.1em] uppercase">EMAIL.PROTOCOL</label>
                                     <input
                                         type="email"
+                                        name="email"
+                                        value={formData.email}
+                                        onChange={handleChange}
+                                        required
                                         placeholder="dev@example.com"
                                         className="bg-[#111111] border border-white/10 text-white text-sm px-4 py-3.5 rounded-sm focus:outline-none focus:border-[#d4ff3f] transition-colors placeholder:text-[#444]"
                                     />
@@ -51,16 +102,47 @@ const Contact = () => {
                             <div className="flex flex-col gap-2">
                                 <label className="text-white text-[10px] font-bold tracking-[0.1em] uppercase">TRANSMISSION_DATA</label>
                                 <textarea
+                                    name="message"
+                                    value={formData.message}
+                                    onChange={handleChange}
+                                    required
                                     placeholder="Detailed project scope..."
                                     rows={5}
                                     className="bg-[#111111] border border-white/10 text-white text-sm px-4 py-3.5 rounded-sm focus:outline-none focus:border-[#d4ff3f] transition-colors placeholder:text-[#444] resize-none"
                                 ></textarea>
                             </div>
 
-                            <button type="button" className="bg-[#d4ff3f] hover:bg-[#c2ef38] text-black font-bold text-[11px] tracking-[0.15em] uppercase px-8 py-3.5 rounded-sm transition-all self-start flex items-center gap-2 mt-2 shadow-[0_0_20px_rgba(212,255,63,0.3)] hover:shadow-[0_0_25px_rgba(212,255,63,0.5)] cursor-pointer">
-                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
-                                Send Message
-                            </button>
+                            <div className="flex flex-col gap-3 mt-2">
+                                <button 
+                                    type="submit" 
+                                    disabled={status === 'loading'}
+                                    className="bg-[#d4ff3f] disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#c2ef38] text-black font-bold text-[11px] tracking-[0.15em] uppercase px-8 py-3.5 rounded-sm transition-all self-start flex items-center gap-2 shadow-[0_0_20px_rgba(212,255,63,0.3)] hover:shadow-[0_0_25px_rgba(212,255,63,0.5)] cursor-pointer"
+                                >
+                                    {status === 'loading' ? (
+                                        <span className="flex items-center gap-2">
+                                            <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                                                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                            </svg>
+                                            Transmitting...
+                                        </span>
+                                    ) : status === 'success' ? (
+                                        <span className="flex items-center gap-2">
+                                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
+                                            Message Sent
+                                        </span>
+                                    ) : (
+                                        <>
+                                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
+                                            Send Message
+                                        </>
+                                    )}
+                                </button>
+                                
+                                {status === 'error' && (
+                                    <span className="text-red-500 text-xs font-bold uppercase tracking-wider">{errorMessage}</span>
+                                )}
+                            </div>
                         </form>
                     </div>
                 </div>

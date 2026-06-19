@@ -1,4 +1,4 @@
-import React from 'react';
+import Link from "next/link";
 
 const Hero = () => {
   return (
@@ -10,22 +10,22 @@ const Hero = () => {
 
       <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-6 leading-[1.1]">
         Websites & Software That Help <br className="hidden md:block" />
-        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#d4ff3f] to-[#ffe566]">
+        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#d4ff3f] to-[#ffe566] italic font-serif">
           Businesses Grow Faster
         </span>
       </h1>
 
       <p className="text-[#a0a0a0] max-w-3xl text-sm md:text-lg ld:text-lg mb-10 leading-relaxed font-medium">
-        I design and develop modern websites and business solutions using Next.js, MERN, TypeScript, and scalable backend systems. From portfolios to business automation — I build products that solve real problems.
+        Web Forge design and develop modern websites and business solutions using Next.js, MERN, TypeScript, and scalable backend systems. From portfolios to business automation — We build products that solve real problems.
       </p>
 
       <div className="flex flex-row items-center gap-4 mb-10">
-        <button className="flex text-sm md:text-lg ld:text-lg items-center justify-center gap-2 w-full sm:w-auto bg-[#d4ff3f] hover:bg-[#c2ef38] text-black font-semibold px-8 py-3.5 rounded transition-colors cursor-pointer text-sm tracking-wide">
+        <Link href="#contact" className="flex text-sm md:text-lg ld:text-lg items-center justify-center gap-2 w-full sm:w-auto bg-[#d4ff3f] hover:bg-[#c2ef38] text-black font-semibold px-8 py-3.5 rounded transition-colors cursor-pointer tracking-wide">
           Call Now
-        </button>
-        <button className="flex text-sm md:text-lg ld:text-lg items-center justify-center gap-2 w-full sm:w-auto bg-[#111111] border border-white/20 hover:bg-white/5 text-white font-semibold px-8 py-3.5 rounded transition-colors cursor-pointer text-sm tracking-wide">
-          View Projects
-        </button>
+        </Link>
+        <Link href="#projects" className="flex text-sm md:text-lg ld:text-lg items-center justify-center gap-2 w-full sm:w-auto bg-[#111111] border border-white/20 hover:bg-white/5 text-white font-semibold px-8 py-3.5 rounded transition-colors cursor-pointer tracking-wide">
+          <span className="-mr-1 md:mr-0">View</span>Projects
+        </Link>
       </div>
 
       <div className="flex items-center gap-2 md:gap-4 text-[#808080] text-[10px] md:text-xs font-bold tracking-widest uppercase">

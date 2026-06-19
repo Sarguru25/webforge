@@ -49,8 +49,8 @@ const Services = () => {
           </span>
         </div>
 
-        <h2 className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-4">
-          What We <span className="text-[#d4ff3f] italic font-serif">Do</span>
+        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white tracking-tight mb-4">
+          What We <span className="text-[#d4ff3f] italic font-serif">Do ?</span>
         </h2>
         <p className="text-[#a0a0a0] max-w-2xl text-base leading-relaxed font-medium">
           Comprehensive technical solutions spanning from interface design to deep backend architecture.
