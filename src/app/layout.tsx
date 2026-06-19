@@ -4,6 +4,10 @@ import { cn } from "@/lib/utils";
 import LiquidEther from '@/components/LiquidEther';
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
+export const metadata = {
+  title: "Web Forge",
+  description: "Unleash your creative potential with Web_Forge, the ultimate platform for building and showcasing your digital presence",
+};
 
 export default function RootLayout({
   children,
