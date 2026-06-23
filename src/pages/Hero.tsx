@@ -1,8 +1,30 @@
+"use client";
+
 import Link from "next/link";
+import { useRef } from "react";
+import { useParallaxAnimation } from "@/hooks/useScrollAnimations";
 
 const Hero = () => {
+  const parallaxRef1 = useRef<HTMLDivElement>(null);
+  const parallaxRef2 = useRef<HTMLDivElement>(null);
+  
+  // Slower parallax for back element, faster for front
+  useParallaxAnimation(parallaxRef1, 0.2);
+  useParallaxAnimation(parallaxRef2, -0.4);
+
   return (
     <section className="flex flex-col items-center justify-center text-center px-4 relative z-10 w-full max-w-5xl mx-auto py-20">
+      
+      {/* Parallax Elements */}
+      <div 
+        ref={parallaxRef1}
+        className="absolute top-10 left-10 w-32 h-32 bg-[#d4ff3f]/5 rounded-full blur-3xl pointer-events-none"
+      />
+      <div 
+        ref={parallaxRef2}
+        className="absolute bottom-20 right-10 w-48 h-48 bg-[#4fa834]/5 rounded-full blur-3xl pointer-events-none"
+      />
+
       <div className="flex items-center gap-3 bg-[#11130a] border border-[#262c16] px-4 py-1.5 rounded-full mb-10">
         <span className="w-2 h-2 rounded-full bg-[#d4ff3f] shadow-[0_0_8px_#d4ff3f]"></span>
         <span className="text-[#d4ff3f] text-xs font-semibold tracking-widest uppercase">System Online: Web Forge</span>
